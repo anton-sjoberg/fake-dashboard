@@ -795,12 +795,15 @@
       btn.classList.toggle('active', btn.dataset.courseSection === state.courseSection);
     });
 
+    const breadcrumbSep =
+      '<svg class="breadcrumb-sep" viewBox="0 0 5 9" aria-hidden="true"><path d="M0.7 0.7L4.2 4.5L0.7 8.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
     if (state.courseSection === 'grades') {
       courseBreadcrumbs.innerHTML = `
         <a href="#course-home" id="crumbCourseHome">${course.shortCode}</a>
-        <span class="sep">&rsaquo;</span>
+        ${breadcrumbSep}
         <a href="#course-grades" id="crumbCourseGrades">Grades</a>
-        <span class="sep">&rsaquo;</span>
+        ${breadcrumbSep}
         <span>${STUDENT_NAME}</span>
       `;
       courseTopbarRight.innerHTML = '';
@@ -821,10 +824,16 @@
     } else {
       courseBreadcrumbs.innerHTML = `<span>${course.shortCode}</span>`;
       courseTopbarRight.innerHTML = `
-        <button type="button" class="btn btn-muted" id="immersiveReaderBtn">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 6.5c3-1 6-1 9 1 3-2 6-2 9-1v11c-3-1-6-1-9 1-3-2-6-2-9-1v-11z" />
-            <path d="M12 7.5v11" />
+        <button type="button" class="Button btn btn-muted immersive-reader-btn" id="immersiveReaderBtn">
+          <svg class="immersive-reader-icon" viewBox="0 0 40 37" aria-hidden="true">
+            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+              <g fill-rule="nonzero">
+                <path d="M37.4,0.9 L37.4,9.6 L35.4,9.6 L35.4,2.9 L24.4,2.9 C22.9,3.3 20,4.5 20,6 L20,17.2 L18,17.2 L18,6 C18,5 15.6,3.6 13.8,2.9 L2,2.9 L2,29 L12.4,29 L12.4,31 L0,31 L0,0.9 L14.1,0.9 L14.3,1 C15,1.2 17.5,2.2 18.9,3.7 C20.5,1.9 23.5,1.1 23.9,1 L24.1,1 L37.4,1 L37.4,0.9 Z" fill="#000000"></path>
+                <path d="M27.4,37 L25.8,37 L18.4,29.4 L14,29.4 L14,21 L18.4,20.9 L26.1,13 L27.4,13 L27.4,37 Z M16,27.4 L19.2,27.4 L25.3,33.7 L25.3,16.6 L19.2,22.9 L15.9,22.9 L15.9,27.4 L16,27.4 Z" fill="#0197F2"></path>
+                <path d="M31.3,32.7 L29.6,31.7 C29.6,31.7 31.7,28.3 31.7,25.2 C31.7,21.9 29.6,18.5 29.6,18.4 L31.3,17.4 C31.4,17.6 33.7,21.3 33.7,25.2 C33.7,28.8 31.4,32.6 31.3,32.7 Z" fill="#0197F2"></path>
+                <path d="M36.4,36.2 L34.8,35 C34.8,35 38,30.8 38,25.2 C38,19.6 34.8,15.4 34.8,15.4 L36.4,14.2 C36.5,14.4 40,19 40,25.3 C40,31.5 36.5,36 36.4,36.2 Z" fill="#0197F2"></path>
+              </g>
+            </g>
           </svg>
           <span>Immersive Reader</span>
         </button>
@@ -879,44 +888,48 @@
     };
 
     courseRightSidebar.innerHTML = `
-      <div class="sidebar-actions">
-        <button type="button" class="btn sidebar-btn" data-sidebar-demo="Course Stream">
-          <svg class="inst-icon" aria-hidden="true"><use href="#icon-analytics"></use></svg>
-          <span>View Course Stream</span>
-        </button>
-        <button type="button" class="btn sidebar-btn" data-sidebar-demo="Course Calendar">
-          <svg class="inst-icon" aria-hidden="true"><use href="#icon-calendar-month"></use></svg>
-          <span>View Course Calendar</span>
-        </button>
-        <button type="button" class="btn sidebar-btn" data-sidebar-demo="Course Notifications">
-          <svg class="inst-icon" aria-hidden="true"><use href="#icon-alerts"></use></svg>
-          <span>View Course Notifications</span>
-        </button>
-      </div>
+      <aside id="right-side">
+        <div class="sidebar-actions">
+          <button type="button" class="btn button-sidebar-wide sidebar-btn" data-sidebar-demo="Course Stream">
+            <svg class="inst-icon" aria-hidden="true"><use href="#icon-stats-solid"></use></svg>
+            <span>View Course Stream</span>
+          </button>
+          <button type="button" class="btn button-sidebar-wide sidebar-btn" data-sidebar-demo="Course Calendar">
+            <svg class="inst-icon" aria-hidden="true"><use href="#icon-calendar-day"></use></svg>
+            <span>View Course Calendar</span>
+          </button>
+          <button type="button" class="btn button-sidebar-wide sidebar-btn" data-sidebar-demo="Course Notifications">
+            <svg class="inst-icon" aria-hidden="true"><use href="#icon-unmuted"></use></svg>
+            <span>View Course Notifications</span>
+          </button>
+        </div>
 
-      <h3 class="todo-heading">To Do</h3>
-      <div class="todo-list" id="todoListContainer">
-        ${
-          activeTodos.length === 0
-            ? '<div class="todo-meta">Nothing left on your To Do list.</div>'
-            : activeTodos
-                .map(
-                  (item) => `
-                    <div class="todo-item">
-                      <div class="todo-main">
-                        ${todoIcon(item.kind)}
-                        <div>
-                          <a href="#todo-${item.id}" class="todo-title" data-todo-open="${item.kind}">${item.title}</a>
-                          <div class="todo-meta">${course.fullCode}<br/>${item.meta}</div>
+        <h2 class="todo-heading todo-list-header">To Do</h2>
+        <div class="todo-list" id="todoListContainer">
+          ${
+            activeTodos.length === 0
+              ? '<div class="todo-meta">Nothing left on your To Do list.</div>'
+              : activeTodos
+                  .map(
+                    (item) => `
+                      <div class="todo-item ToDoSidebarItem">
+                        <div class="todo-main">
+                          ${todoIcon(item.kind)}
+                          <div class="todo-info ToDoSidebarItem__Info">
+                            <a href="#todo-${item.id}" class="todo-title" data-todo-open="${item.kind}">${item.title}</a>
+                            <div class="todo-meta"><span class="todo-course-code">${course.fullCode}</span><br/>${item.meta}</div>
+                          </div>
                         </div>
+                        <button type="button" class="todo-dismiss" data-dismiss-todo="${item.id}" aria-label="Dismiss">
+                          <svg class="inst-icon" aria-hidden="true"><use href="#icon-x-solid"></use></svg>
+                        </button>
                       </div>
-                      <button type="button" class="todo-dismiss" data-dismiss-todo="${item.id}" aria-label="Dismiss">&times;</button>
-                    </div>
-                  `
-                )
-                .join('')
-        }
-      </div>
+                    `
+                  )
+                  .join('')
+          }
+        </div>
+      </aside>
     `;
 
     courseRightSidebar.querySelectorAll('[data-sidebar-demo]').forEach((btn) => {
@@ -988,20 +1001,20 @@
 
         return `
           <tr>
-            <td>
+            <th class="title" scope="row">
               <a href="#assignment-${a.id}" class="assignment-name" data-assignment-demo="${a.name}">${a.name}</a>
-              <span class="assignment-group">${a.group}</span>
-            </td>
-            <td>${a.dueLabel}</td>
-            <td>${a.submittedLabel || ''}</td>
-            <td>${
+              <span class="context assignment-group">${a.group}</span>
+            </th>
+            <td class="due">${a.dueLabel}</td>
+            <td class="submitted">${a.submittedLabel || ''}</td>
+            <td class="status">${
               a.status === 'missing'
                 ? '<span class="status-pill status-missing">Missing</span>'
                 : a.late
                   ? '<span class="status-pill status-late">late</span>'
                   : ''
             }</td>
-            <td class="score-cell">
+            <td class="assignment_score score-cell">
               <button type="button" class="score-edit-btn ${hasWhatIf ? 'score-whatif' : ''}" data-whatif-id="${a.id}" title="Click to test a What-If score">
                 ${scoreText}
               </button>
@@ -1053,33 +1066,37 @@
     );
 
     gradesTableFoot.innerHTML = `
-      <tr>
-        <td colspan="4">Total</td>
-        <td class="score-cell">${totalText} &nbsp; (${summary.earned} / ${summary.possible})</td>
+      <tr class="student_assignment final_grade">
+        <th scope="row" colspan="4">Total</th>
+        <td class="assignment_score score-cell">${totalText} &nbsp; <span class="possible">(${summary.earned} / ${summary.possible})</span></td>
       </tr>
     `;
 
     courseRightSidebar.innerHTML = `
-      <div class="grade-total-display">Total: ${totalText}</div>
-      <div class="grade-sidebar-stack">
-        <button type="button" class="btn btn-muted btn-whatif-full" id="resetWhatIfBtn">
-          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;">
-            <rect x="3" y="4" width="16" height="16" rx="2" />
-            <path d="M7.5 12l3 3 6-6.5" />
-          </svg>
-          <span>${hasAnyWhatIf ? 'Revert to Actual Scores' : 'Show Saved "What-If" Scores'}</span>
-        </button>
-        <button type="button" class="btn btn-muted btn-details-compact" id="showAllDetailsBtn">Show All Details</button>
-      </div>
-      <p class="grade-note-bold">Course assignments are not weighted.</p>
-      <label class="checkbox-row">
-        <input type="checkbox" id="onlyGradedCheckbox" ${state.onlyGraded ? 'checked' : ''} />
-        <span>Calculate based only on graded assignments</span>
-      </label>
-      <hr class="grade-sidebar-divider" />
-      <p class="whatif-help">
-        You can view your grades based on What-If scores so that you know how grades will be affected by upcoming or resubmitted assignments. You can test scores for an assignment that already includes a score, or an assignment that has yet to be graded.
-      </p>
+      <aside id="right-side">
+        <div id="student-grades-right-content">
+          <div class="student_assignment final_grade grade-total-display">Total: <span class="grade">${totalText}</span></div>
+          <div class="grade-sidebar-stack">
+            <button type="button" class="btn button-sidebar-wide btn-muted btn-whatif-full" id="resetWhatIfBtn">
+              <svg class="inst-icon" aria-hidden="true"><use href="#${hasAnyWhatIf ? 'icon-reply-2' : 'icon-check-plus'}"></use></svg>
+              <span>${hasAnyWhatIf ? 'Revert to Actual Scores' : 'Show Saved "What-If" Scores'}</span>
+            </button>
+            <div id="student-grades-show-all" class="show_all_details">
+              <button type="button" class="Button btn btn-muted btn-details-compact" id="showAllDetailsBtn">Show All Details</button>
+            </div>
+          </div>
+          <div id="assignments-not-weighted">
+            <h2 class="grade-note-bold">Course assignments are not weighted.</h2>
+            <div id="only_consider_graded_assignments_wrapper" class="ic-Form-control ic-Form-control--checkbox">
+              <input type="checkbox" id="onlyGradedCheckbox" ${state.onlyGraded ? 'checked' : ''} />
+              <label class="ic-Label checkbox-row" for="onlyGradedCheckbox">Calculate based only on graded assignments</label>
+            </div>
+          </div>
+          <div id="whatif-score-description" class="whatif-help">
+            You can view your grades based on What-If scores so that you know how grades will be affected by upcoming or resubmitted assignments. You can test scores for an assignment that already includes a score, or an assignment that has yet to be graded.
+          </div>
+        </div>
+      </aside>
     `;
 
     document.getElementById('onlyGradedCheckbox').addEventListener('change', (e) => {
