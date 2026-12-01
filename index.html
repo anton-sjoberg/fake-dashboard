@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMS Dashboard Template — Oakridge Community College</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Global Navigation Rail -->
+    <aside class="global-nav" aria-label="Global Navigation">
+      <div class="brand-slot" id="brandHomeBtn" title="Oakridge Community College">
+        <svg class="brand-logo" viewBox="0 0 180 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OCC Oakridge Community College">
+          <ellipse cx="90" cy="28" rx="84" ry="23" fill="none" stroke="#9eaad4" stroke-width="5" />
+          <text x="20" y="37" font-family="Lato, Arial, sans-serif" font-weight="900" font-size="26" fill="#082785" letter-spacing="-1">OCC</text>
+          <text x="86" y="25" font-family="Lato, Arial, sans-serif" font-weight="800" font-size="13" fill="#082785">OAKRIDGE</text>
+          <text x="86" y="39" font-family="Lato, Arial, sans-serif" font-weight="600" font-size="10.5" fill="#1b5b8a">COLLEGE</text>
+        </svg>
+      </div>
+
+      <ul class="nav-items">
+        <li>
+          <button type="button" class="nav-item" data-nav="account" title="Account">
+            <span class="nav-avatar" aria-hidden="true">
+              <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" fill="#dbe6f7" />
+                <circle cx="20" cy="15" r="7" fill="#4f6d9a" />
+                <path d="M7 36c1.8-7 7.2-11 13-11s11.2 4 13 11" fill="#4f6d9a" />
+              </svg>
+            </span>
+            <span>Account</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item active" data-nav="dashboard" title="Dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.5 16.5a8.5 8.5 0 1 1 15 0" />
+              <path d="M12 13l4-3.5" />
+              <circle cx="12" cy="13.5" r="1.4" fill="currentColor" />
+              <path d="M3 19h18" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-nav="courses" title="Courses">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4.5h11a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2V4.5z" />
+              <path d="M5 17.5h13" />
+              <path d="M8.5 8.5h6" />
+              <path d="M8.5 12h4.5" />
+            </svg>
+            <span>Courses</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-nav="calendar" title="Calendar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+              <path d="M3.5 9.5h17" />
+              <path d="M8 3.5V6.5M16 3.5V6.5" />
+              <path d="M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2" />
+            </svg>
+            <span>Calendar</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-nav="inbox" title="Inbox">
+            <span class="nav-badge">1</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12.5V6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6" />
+              <path d="M3.5 12.5h5l1.5 2.5h4l1.5-2.5h5v5.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-5.5z" />
+            </svg>
+            <span>Inbox</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-nav="history" title="History">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7.5V12l3 2" />
+            </svg>
+            <span>History</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-nav="studio" title="Studio">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="4.5" width="17" height="12" rx="1.5" />
+              <path d="M10.5 8.5l4 2.2-4 2.2V8.5z" fill="currentColor" stroke="none" />
+              <path d="M9 20h6M12 16.5V20" />
+            </svg>
+            <span>Studio</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Courses Slide-Out Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <nav class="courses-drawer" id="coursesDrawer" aria-label="Courses Drawer">
+      <div class="drawer-header">
+        <h2>Courses</h2>
+        <button type="button" class="icon-close-btn" id="closeDrawerBtn" aria-label="Close Courses Drawer">&times;</button>
+      </div>
+      <a href="#all-courses" class="drawer-all-link" id="drawerAllCoursesLink">All Courses</a>
+      <ul class="drawer-course-list" id="drawerCourseList"></ul>
+      <p class="drawer-footer-note">
+        Welcome to your courses! To customize the list of courses, click on the "All Courses" link and star the courses to display.
+      </p>
+    </nav>
+
+    <!-- Main Area -->
+    <main class="main-area">
+      <!-- ==================== DASHBOARD VIEW ==================== -->
+      <section class="view-panel active" id="dashboardView">
+        <div class="dashboard-container">
+          <header class="dashboard-header">
+            <h1 class="dashboard-greeting">Hello, Alex Rivera!</h1>
+            <div class="dashboard-actions">
+              <button type="button" class="btn btn-muted" id="oldViewBtn">Switch to old dashboard view</button>
+              <button type="button" class="btn btn-outline" id="customizeBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                  <circle cx="9" cy="7" r="2" fill="#ffffff" />
+                  <circle cx="15" cy="12" r="2" fill="#ffffff" />
+                  <circle cx="10" cy="17" r="2" fill="#ffffff" />
+                </svg>
+                <span>Customize dashboard</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-dash-tab="overview" role="tab" aria-selected="true">Dashboard</button>
+            <button type="button" class="tab-btn" data-dash-tab="courses" role="tab" aria-selected="false">Courses</button>
+          </div>
+
+          <!-- Dashboard Overview Tab -->
+          <div id="dashTabOverview" class="dash-stack">
+            <!-- Course Work Card -->
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Course work</h2>
+                <div class="toggle-control" id="summaryToggleBtn" role="switch" aria-checked="true" tabindex="0">
+                  <span class="toggle-switch checked" id="summaryToggleSwitch">
+                    <span class="toggle-knob">
+                      <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3.5 8.5l3 3 6-6.5" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span>Show summary counts</span>
+                </div>
+              </div>
+
+              <div class="filter-grid">
+                <div class="field-group">
+                  <label for="workCourseFilter">Course filter:</label>
+                  <div class="select-wrap">
+                    <select id="workCourseFilter" class="select-input">
+                      <option value="all">All Courses</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="workStatusFilter">Submission status:</label>
+                  <div class="select-wrap">
+                    <select id="workStatusFilter" class="select-input">
+                      <option value="not_submitted">Not submitted</option>
+                      <option value="submitted">Submitted</option>
+                      <option value="all">All statuses</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="summary-tiles" id="summaryTiles">
+                <div class="summary-tile tile-due">
+                  <div class="summary-number" id="countDue">0</div>
+                  <div class="summary-label">Due</div>
+                </div>
+                <div class="summary-tile tile-missing">
+                  <div class="summary-number" id="countMissing">0</div>
+                  <div class="summary-label">Missing</div>
+                </div>
+                <div class="summary-tile tile-submitted">
+                  <div class="summary-number" id="countSubmitted">0</div>
+                  <div class="summary-label">Submitted</div>
+                </div>
+              </div>
+
+              <div class="work-list" id="workList"></div>
+            </article>
+
+            <!-- Recent Announcements Preview Card -->
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">Announcements</h2>
+              </div>
+              <div class="announcement-preview" id="dashAnnouncementPreview"></div>
+            </article>
+
+            <!-- People Card -->
+            <article class="card">
+              <div class="card-header">
+                <h2 class="card-title">People</h2>
+              </div>
+
+              <div class="filter-grid">
+                <div class="field-group">
+                  <label for="peopleCourseFilter">Course filter:</label>
+                  <div class="select-wrap">
+                    <select id="peopleCourseFilter" class="select-input">
+                      <option value="all">All Courses</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="peopleRoleFilter">Role filter:</label>
+                  <div class="select-wrap">
+                    <select id="peopleRoleFilter" class="select-input">
+                      <option value="all">All Roles</option>
+                      <option value="Teacher">Teacher</option>
+                      <option value="TA">Teaching Assistant</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="people-list" id="peopleList"></div>
+            </article>
+          </div>
+
+          <!-- Dashboard Courses Grid Tab -->
+          <div id="dashTabCourses" class="courses-card-grid" style="display: none;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== COURSE SHELL VIEW (HOME & GRADES) ==================== -->
+      <section class="view-panel" id="courseView">
+        <header class="course-topbar">
+          <div class="course-topbar-left">
+            <button type="button" class="hamburger-btn" id="toggleSubnavBtn" aria-label="Toggle Course Navigation">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <nav class="breadcrumbs" id="courseBreadcrumbs" aria-label="Breadcrumb"></nav>
+          </div>
+          <div id="courseTopbarRight"></div>
+        </header>
+
+        <div class="course-body">
+          <!-- Course Left Sub-Navigation -->
+          <aside class="course-subnav" id="courseSubnav" aria-label="Course Navigation">
+            <div class="course-term-label" id="courseTermLabel">OCC Fall 2026</div>
+            <ul class="subnav-list">
+              <li><button type="button" class="subnav-link active" data-course-section="home">Home</button></li>
+              <li><button type="button" class="subnav-link" data-course-section="modules">Modules</button></li>
+              <li><button type="button" class="subnav-link" data-course-section="grades">Grades</button></li>
+              <li><button type="button" class="subnav-link" data-course-section="announcements">Announcements</button></li>
+              <li><button type="button" class="subnav-link" data-course-section="tutoring">Tutoring Center</button></li>
+              <li><button type="button" class="subnav-link" data-course-section="media">Media Library</button></li>
+              <li><button type="button" class="subnav-link" data-course-section="notebook">Notebook</button></li>
+            </ul>
+          </aside>
+
+          <!-- Course Center Content -->
+          <div class="course-center">
+            <!-- Course Home Subview -->
+            <div id="courseHomePanel">
+              <h1 class="section-heading">Recent Announcements</h1>
+              <div class="announcement-list" id="courseAnnouncementsList"></div>
+
+              <div class="course-overview-block" id="courseOverviewBlock"></div>
+            </div>
+
+            <!-- Course Grades Subview -->
+            <div id="courseGradesPanel" style="display: none;">
+              <div class="grades-header">
+                <h1>Grades for Alex Rivera</h1>
+                <button type="button" class="btn btn-muted" id="printGradesBtn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 9V4h12v5" />
+                    <rect x="4" y="9" width="16" height="8" rx="1.5" />
+                    <path d="M7 14h10v6H7z" fill="#ffffff" />
+                  </svg>
+                  <span>Print Grades</span>
+                </button>
+              </div>
+
+              <div class="arrange-bar">
+                <div class="field-group">
+                  <label for="arrangeBySelect">Arrange By</label>
+                  <div class="select-wrap">
+                    <select id="arrangeBySelect" class="select-input">
+                      <option value="due">Due Date</option>
+                      <option value="title">Title</option>
+                      <option value="group">Assignment Group</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-apply" id="applyArrangeBtn">Apply</button>
+              </div>
+
+              <table class="grades-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Due</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Score</th>
+                  </tr>
+                </thead>
+                <tbody id="gradesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Course Right Sidebar -->
+          <aside class="course-right" id="courseRightSidebar"></aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
