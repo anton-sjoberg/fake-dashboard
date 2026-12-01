@@ -12,6 +12,7 @@
       instructor: {
         name: 'Paul Brogan',
         initials: 'PB',
+        avatar: 'assets/teacher.jpg',
         avatarClass: 'avatar-indigo',
         role: 'Teacher'
       },
@@ -698,6 +699,13 @@
     });
   }
 
+  function renderAvatar(person) {
+    if (person.avatar) {
+      return `<div class="avatar-circle ${person.avatarClass}"><img src="${person.avatar}" alt="${person.name}" /></div>`;
+    }
+    return `<div class="avatar-circle ${person.avatarClass}">${person.initials}</div>`;
+  }
+
   function renderDashboardAnnouncement() {
     const course = COURSES[0];
     const items = course.announcements;
@@ -706,7 +714,7 @@
         (ann) => `
           <div class="dash-ann-item">
             <div class="dash-ann-header">
-              <div class="avatar-circle ${course.instructor.avatarClass}">${course.instructor.initials}</div>
+              ${renderAvatar(course.instructor)}
               <div>
                 <div class="dash-ann-title">${ann.title}</div>
                 <div class="dash-ann-byline">Sent by ${course.instructor.name} | ${ann.postedOn.split(',')[0]}, 2026</div>
@@ -757,7 +765,7 @@
         (person) => `
           <div class="person-row">
             <div class="person-info">
-              <div class="avatar-circle ${person.avatarClass}">${person.initials}</div>
+              ${renderAvatar(person)}
               <div>
                 <div class="person-name">${person.name}</div>
                 <div class="person-course">${person.courseCode}</div>
@@ -839,7 +847,7 @@
           <div class="announcement-item">
             <div class="announcement-left">
               <span class="unread-indicator ${ann.unread ? '' : 'read'}" aria-hidden="true"></span>
-              <div class="avatar-circle ${course.instructor.avatarClass}">${course.instructor.initials}</div>
+              ${renderAvatar(course.instructor)}
               <div class="announcement-text">
                 <div class="announcement-title">${ann.title}</div>
                 <div class="announcement-excerpt">${ann.excerpt}</div>
