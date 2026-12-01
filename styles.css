@@ -1119,7 +1119,6 @@ svg.inst-icon {
   border-radius: 0;
   color: var(--text-primary);
   font-weight: 700;
-  padding-left: 4px;
 }
 
 .subnav-link.active:hover {
