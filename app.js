@@ -1,5 +1,5 @@
 (() => {
-  const STUDENT_NAME = 'Alex Rivera';
+  const STUDENT_NAME = 'Jordan Ahmad';
 
   const COURSES = [
     {
