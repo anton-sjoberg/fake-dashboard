@@ -808,6 +808,7 @@
 
       courseHomePanel.style.display = 'none';
       courseGradesPanel.style.display = 'block';
+      document.title = `Grades for ${STUDENT_NAME}: ${course.fullCode}`;
       renderCourseGrades(course);
     } else {
       courseBreadcrumbs.innerHTML = `<span>${course.shortCode}</span>`;
@@ -826,6 +827,7 @@
 
       courseHomePanel.style.display = 'block';
       courseGradesPanel.style.display = 'none';
+      document.title = course.fullCode;
       renderCourseHome(course);
     }
   }
@@ -1095,6 +1097,7 @@
   function showDashboard(tab = 'overview') {
     state.view = 'dashboard';
     state.dashTab = tab;
+    document.title = 'Canvas LMS';
     closeDrawer();
     setGlobalNavActive('dashboard');
     dashboardView.classList.add('active');
