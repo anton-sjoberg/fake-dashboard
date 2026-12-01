@@ -71,6 +71,13 @@ input {
   font-family: inherit;
 }
 
+svg.inst-icon {
+  fill: currentColor !important;
+  stroke: none !important;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
 .app-shell {
   display: flex;
   min-height: 100vh;

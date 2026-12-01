@@ -512,10 +512,7 @@
               </div>
             </div>
             <button type="button" class="msg-btn" data-msg-person="${person.name}" title="Message ${person.name}" aria-label="Message ${person.name}">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="M4 7l8 6 8-6" />
-              </svg>
+              <svg class="inst-icon" aria-hidden="true"><use href="#icon-email"></use></svg>
             </button>
           </div>
         `
@@ -610,26 +607,26 @@
     const activeTodos = course.todos.filter((t) => !state.dismissedTodos.has(t.id));
     const todoIcon = (kind) => {
       if (kind === 'announcement') {
-        return '<svg viewBox="0 0 24 24"><path d="M4 11v2a2 2 0 0 0 2 2h2l6 4V5l-6 4H6a2 2 0 0 0-2 2z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5"/></svg>';
+        return '<svg class="inst-icon" aria-hidden="true"><use href="#icon-announcement"></use></svg>';
       }
       if (kind === 'discussion') {
-        return '<svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 3.5v-14.5z"/><path d="M8 9.5h8M8 13h5"/></svg>';
+        return '<svg class="inst-icon" aria-hidden="true"><use href="#icon-discussion"></use></svg>';
       }
-      return '<svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6V4z"/><path d="M9 12h6M9 16h4"/></svg>';
+      return '<svg class="inst-icon" aria-hidden="true"><use href="#icon-assignment"></use></svg>';
     };
 
     courseRightSidebar.innerHTML = `
       <div class="sidebar-actions">
         <button type="button" class="btn sidebar-btn" data-sidebar-demo="Course Stream">
-          <svg viewBox="0 0 24 24"><path d="M5 18V12M10 18V8M15 18V14M20 18V6"/></svg>
+          <svg class="inst-icon" aria-hidden="true"><use href="#icon-analytics"></use></svg>
           <span>View Course Stream</span>
         </button>
         <button type="button" class="btn sidebar-btn" data-sidebar-demo="Course Calendar">
-          <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+          <svg class="inst-icon" aria-hidden="true"><use href="#icon-calendar-month"></use></svg>
           <span>View Course Calendar</span>
         </button>
         <button type="button" class="btn sidebar-btn" data-sidebar-demo="Course Notifications">
-          <svg viewBox="0 0 24 24"><path d="M18 16H6l1.5-2V10a4.5 4.5 0 0 1 9 0v4L18 16z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+          <svg class="inst-icon" aria-hidden="true"><use href="#icon-alerts"></use></svg>
           <span>View Course Notifications</span>
         </button>
       </div>
