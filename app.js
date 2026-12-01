@@ -3,46 +3,48 @@
 
   const COURSES = [
     {
-      id: 'bio101',
-      shortCode: 'BIO-101',
-      fullCode: '2026FA-BIO-101-0142',
-      title: 'Introduction to Biology',
-      term: 'OCC Fall 2026',
+      id: 'mhe110',
+      shortCode: 'MHE-110',
+      fullCode: '2026MFA-MHE-110-4187',
+      title: 'Health Education',
+      term: 'MJC Fall 2026',
       bannerClass: 'banner-navy',
       instructor: {
-        name: 'Dr. Morgan Ellis',
-        initials: 'ME',
+        name: 'Paul Brogan',
+        initials: 'PB',
         avatarClass: 'avatar-indigo',
         role: 'Teacher'
       },
-      ta: {
-        name: 'Samira Patel',
-        initials: 'SP',
-        avatarClass: 'avatar-teal',
-        role: 'TA'
-      },
+      ta: null,
       summary:
-        'This introductory course explores cellular structure, genetics, ecology, and organismal biology through weekly readings, lab exercises, and quizzes.',
+        'This fully online course through Canvas explores personal and community health topics including wellness, sleep, relationships, substance use, fitness, nutrition, disease prevention, aging, and violence.',
       announcements: [
         {
           id: 'a1',
-          title: 'Final Review Module Now Open',
-          excerpt: 'Hello class: The final review module and practice study guide are now available in the Modules tab...',
-          postedOn: 'Nov 19, 2026, 9:15 AM',
+          title: 'Last Module is Now Open/Final Drop',
+          excerpt: 'To All: I just opened the final m...',
+          postedOn: 'Nov 18, 2026, 10:39 AM',
           unread: true
         },
         {
           id: 'a2',
-          title: 'Lab Report Formatting Reminder',
-          excerpt: 'Please remember to include your hypothesis, methods table, and references in PDF format before...',
-          postedOn: 'Nov 4, 2026, 11:40 AM',
+          title: 'The First Week',
+          excerpt: 'To All: The biggest negative iss...',
+          postedOn: 'Oct 26, 2026, 9:41 AM',
           unread: false
         },
         {
           id: 'a3',
-          title: 'Welcome to Fall Term',
-          excerpt: 'Welcome everyone! Module 1 opened earlier this week. This section is delivered online with weekly...',
-          postedOn: 'Oct 18, 2026, 8:00 AM',
+          title: 'Dropping Reminder',
+          excerpt: 'To All: This is a reminder that t...',
+          postedOn: 'Oct 24, 2026, 10:03 AM',
+          unread: false
+        },
+        {
+          id: 'a4',
+          title: 'First Assignment Module Opened',
+          excerpt: 'To All: The first assignment module opened yesterday morning at 6:00. This class is fully online through Canvas and avai...',
+          postedOn: 'Oct 20, 2026, 6:00 AM',
           unread: false
         }
       ],
@@ -50,192 +52,430 @@
         {
           id: 't1',
           kind: 'announcement',
-          title: 'Final Review Module Now Open',
-          meta: 'Nov 19 at 9:15am'
+          title: 'Last Module is Now Open/Final Drop',
+          meta: 'Nov 18 at 10:39am'
         },
         {
           id: 't2',
           kind: 'discussion',
-          title: 'Ecosystem Case Study Discussion',
-          meta: '25 points | Dec 4 at 11:59pm'
+          title: 'Aging Video Discussion',
+          meta: '25 points | Dec 3 at 11:59pm'
         },
         {
           id: 't3',
           kind: 'assignment',
-          title: 'Unit 8 Lab Summary',
-          meta: '30 points | Dec 6 at 11:59pm'
+          title: 'Chapter 16 Assignment',
+          meta: '20 points | Dec 3 at 11:59pm'
         }
       ],
       assignments: [
         {
           id: 'as1',
-          name: 'Unit 1 Reading Check',
+          name: 'Chapter 1 Assignment',
           group: 'Assignments',
-          dueLabel: 'Oct 24 by 11:59pm',
-          dueSort: '2026-10-24',
-          submittedLabel: 'Oct 24 at 6:12pm',
+          dueLabel: 'Oct 25 by 11:59pm',
+          dueSort: '2026-10-25',
+          submittedLabel: 'Oct 25 at 4:51pm',
           status: 'submitted',
-          score: 19,
+          score: 20,
           possible: 20
         },
         {
           id: 'as2',
-          name: 'Unit 1 Quiz',
-          group: 'Quizzes',
+          name: 'Chapter 1 Quiz',
+          group: 'Assignments',
           dueLabel: 'Oct 25 by 11:59pm',
           dueSort: '2026-10-25',
-          submittedLabel: 'Oct 25 at 4:40pm',
+          submittedLabel: 'Oct 25 at 4:33pm',
           status: 'submitted',
           score: 18,
           possible: 20
         },
         {
           id: 'as3',
-          name: 'Cell Structure Lab Worksheet',
-          group: 'Labs',
-          dueLabel: 'Nov 1 by 11:59pm',
-          dueSort: '2026-11-01',
-          submittedLabel: 'Nov 1 at 8:05pm',
+          name: 'Chapter 2 Assignment',
+          group: 'Assignments',
+          dueLabel: 'Oct 25 by 11:59pm',
+          dueSort: '2026-10-25',
+          submittedLabel: 'Oct 25 at 5:06pm',
           status: 'submitted',
-          score: 28,
-          possible: 30
+          score: 20,
+          possible: 20
         },
         {
           id: 'as4',
-          name: 'Unit 3 Quiz',
-          group: 'Quizzes',
-          dueLabel: 'Nov 8 by 11:59pm',
-          dueSort: '2026-11-08',
-          submittedLabel: 'Nov 8 at 3:19pm',
+          name: 'Chapter 2 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Oct 25 by 11:59pm',
+          dueSort: '2026-10-25',
+          submittedLabel: 'Oct 25 at 5:48pm',
           status: 'submitted',
-          score: 17,
+          score: 20,
           possible: 20
         },
         {
           id: 'as5',
-          name: 'Genetics Problem Set',
+          name: 'Chapter 3 Assignment',
           group: 'Assignments',
-          dueLabel: 'Nov 15 by 11:59pm',
-          dueSort: '2026-11-15',
-          submittedLabel: 'Nov 15 at 9:42pm',
+          dueLabel: 'Oct 25 by 11:59pm',
+          dueSort: '2026-10-25',
+          submittedLabel: 'Oct 25 at 5:40pm',
           status: 'submitted',
-          score: 24,
-          possible: 25
+          score: 20,
+          possible: 20
         },
         {
           id: 'as6',
-          name: 'Ecosystem Case Study Discussion',
+          name: 'Chapter 3 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Oct 25 by 11:59pm',
+          dueSort: '2026-10-25',
+          submittedLabel: 'Oct 25 at 6:08pm',
+          status: 'submitted',
+          score: 18,
+          possible: 20
+        },
+        {
+          id: 'as7',
+          name: 'Wellness Assignment',
+          group: 'Assignments',
+          dueLabel: 'Oct 25 by 11:59pm',
+          dueSort: '2026-10-25',
+          submittedLabel: 'Oct 25 at 6:47pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as8',
+          name: 'Chapter 4 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 1 by 11:59pm',
+          dueSort: '2026-11-01',
+          submittedLabel: 'Nov 1 at 6:17pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as9',
+          name: 'Chapter 5 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 1 by 11:59pm',
+          dueSort: '2026-11-01',
+          submittedLabel: 'Nov 1 at 6:26pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as10',
+          name: 'Chapter 7 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 1 by 11:59pm',
+          dueSort: '2026-11-01',
+          submittedLabel: 'Nov 1 at 6:47pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as11',
+          name: 'Marriage Discussion',
+          group: 'Imported Assignments',
+          dueLabel: 'Nov 1 by 11:59pm',
+          dueSort: '2026-11-01',
+          submittedLabel: 'Nov 1 at 9:02pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as12',
+          name: 'Myths and Facts About Pregnancy Web Assignment',
+          group: 'Imported Assignments',
+          dueLabel: 'Nov 1 by 11:59pm',
+          dueSort: '2026-11-01',
+          submittedLabel: 'Nov 1 at 9:17pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as13',
+          name: 'Sleep Evaluation Worksheet',
+          group: 'Assignments',
+          dueLabel: 'Nov 1 by 11:59pm',
+          dueSort: '2026-11-01',
+          submittedLabel: 'Nov 1 at 9:52pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as14',
+          name: 'Chapter 8 Assignment',
+          group: 'Assignments',
+          dueLabel: 'Nov 8 by 11:59pm',
+          dueSort: '2026-11-08',
+          submittedLabel: 'Nov 8 at 9:31pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as15',
+          name: 'Chapter 8 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 8 by 11:59pm',
+          dueSort: '2026-11-08',
+          submittedLabel: 'Nov 7 at 7:38pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as16',
+          name: 'Chapter 9 Assignment',
+          group: 'Assignments',
+          dueLabel: 'Nov 8 by 11:59pm',
+          dueSort: '2026-11-08',
+          submittedLabel: 'Nov 8 at 9:44pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as17',
+          name: 'Chapter 9 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 8 by 11:59pm',
+          dueSort: '2026-11-08',
+          submittedLabel: 'Nov 8 at 8:40pm',
+          status: 'submitted',
+          score: 16,
+          possible: 20
+        },
+        {
+          id: 'as18',
+          name: 'Drugs in Your Neighborhood Web Assignment',
+          group: 'Assignments',
+          dueLabel: 'Nov 8 by 11:59pm',
+          dueSort: '2026-11-08',
+          submittedLabel: 'Nov 9 at 1:54pm',
+          status: 'submitted',
+          late: true,
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as19',
+          name: 'Smoking & Vaping Discussion',
+          group: 'Assignments',
+          dueLabel: 'Nov 8 by 11:59pm',
+          dueSort: '2026-11-08',
+          submittedLabel: 'Nov 8 at 8:09pm',
+          status: 'submitted',
+          score: 30,
+          possible: 30
+        },
+        {
+          id: 'as20',
+          name: '5 Components of Fitness/FITT Principle Assignment',
+          group: 'Assignments',
+          dueLabel: 'Nov 15 by 11:59pm',
+          dueSort: '2026-11-15',
+          submittedLabel: 'Nov 15 at 9:28pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as21',
+          name: 'Chapter 10 Assignment',
+          group: 'Assignments',
+          dueLabel: 'Nov 15 by 11:59pm',
+          dueSort: '2026-11-15',
+          submittedLabel: 'Nov 15 at 9pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as22',
+          name: 'Chapter 10 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 15 by 11:59pm',
+          dueSort: '2026-11-15',
+          submittedLabel: 'Nov 15 at 8:42pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as23',
+          name: 'Chapter 11 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 15 by 11:59pm',
+          dueSort: '2026-11-15',
+          submittedLabel: 'Nov 15 at 9:13pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as24',
+          name: 'Chapter 12 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 15 by 11:59pm',
+          dueSort: '2026-11-15',
+          submittedLabel: 'Nov 15 at 9pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as25',
+          name: 'Fitness Myths Discussion',
+          group: 'Assignments',
+          dueLabel: 'Nov 15 by 11:59pm',
+          dueSort: '2026-11-15',
+          submittedLabel: 'Nov 15 at 9:44pm',
+          status: 'submitted',
+          score: 25,
+          possible: 25
+        },
+        {
+          id: 'as26',
+          name: 'Sugar Video Assignment',
+          group: 'Assignments',
+          dueLabel: 'Nov 15 by 11:59pm',
+          dueSort: '2026-11-15',
+          submittedLabel: 'Nov 15 at 9:12pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as27',
+          name: 'Cancer Discussion',
+          group: 'Imported Assignments',
+          dueLabel: 'Nov 22 by 11:59pm',
+          dueSort: '2026-11-22',
+          submittedLabel: 'Nov 22 at 8pm',
+          status: 'submitted',
+          score: 25,
+          possible: 25
+        },
+        {
+          id: 'as28',
+          name: 'Chapter 13 Assignment',
+          group: 'Imported Assignments',
+          dueLabel: 'Nov 22 by 11:59pm',
+          dueSort: '2026-11-22',
+          submittedLabel: 'Nov 22 at 7:47pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as29',
+          name: 'Chapter 13 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 22 by 11:59pm',
+          dueSort: '2026-11-22',
+          submittedLabel: 'Nov 22 at 7:47pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as30',
+          name: 'Chapter 15 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Nov 22 by 11:59pm',
+          dueSort: '2026-11-22',
+          submittedLabel: 'Nov 22 at 8pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as31',
+          name: 'The Story of Stuff Video Worksheet Assignment',
+          group: 'Imported Assignments',
+          dueLabel: 'Nov 22 by 11:59pm',
+          dueSort: '2026-11-22',
+          submittedLabel: 'Nov 22 at 8:32pm',
+          status: 'submitted',
+          score: 30,
+          possible: 30
+        },
+        {
+          id: 'as32',
+          name: 'Aging Video Discussion',
           group: 'Discussions',
-          dueLabel: 'Dec 4 by 11:59pm',
-          dueSort: '2026-12-04',
+          dueLabel: 'Dec 3 by 11:59pm',
+          dueSort: '2026-12-03',
           submittedLabel: '',
           status: 'due',
           score: null,
           possible: 25
         },
         {
-          id: 'as7',
-          name: 'Unit 8 Lab Summary',
-          group: 'Labs',
-          dueLabel: 'Dec 6 by 11:59pm',
-          dueSort: '2026-12-06',
-          submittedLabel: '',
-          status: 'due',
-          score: null,
-          possible: 30
-        }
-      ]
-    },
-    {
-      id: 'eng105',
-      shortCode: 'ENG-105',
-      fullCode: '2026FA-ENG-105-0218',
-      title: 'Academic Writing & Rhetoric',
-      term: 'OCC Fall 2026',
-      bannerClass: 'banner-teal',
-      instructor: {
-        name: 'Prof. Hannah Cho',
-        initials: 'HC',
-        avatarClass: 'avatar-teal',
-        role: 'Teacher'
-      },
-      ta: null,
-      summary:
-        'Focused on analytical essays, source synthesis, peer workshops, and clear argumentative structure for college-level writing.',
-      announcements: [
-        {
-          id: 'b1',
-          title: 'Peer Review Pairs Posted',
-          excerpt: 'Your peer review partner assignments for Draft 2 are now live. Please submit feedback by Friday...',
-          postedOn: 'Nov 21, 2026, 2:05 PM',
-          unread: true
-        },
-        {
-          id: 'b2',
-          title: 'Citation Workshop Recording',
-          excerpt: 'A recording of Tuesday’s citation and bibliography Q&A has been added to Media Library...',
-          postedOn: 'Nov 10, 2026, 1:30 PM',
-          unread: false
-        }
-      ],
-      todos: [
-        {
-          id: 't4',
-          kind: 'assignment',
-          title: 'Research Essay Outline',
-          meta: '20 points | Dec 5 at 11:59pm'
-        },
-        {
-          id: 't5',
-          kind: 'discussion',
-          title: 'Peer Workshop Reflection',
-          meta: '15 points | Dec 8 at 11:59pm'
-        }
-      ],
-      assignments: [
-        {
-          id: 'es1',
-          name: 'Rhetorical Analysis Essay',
-          group: 'Essays',
-          dueLabel: 'Oct 28 by 11:59pm',
-          dueSort: '2026-10-28',
-          submittedLabel: 'Oct 28 at 7:22pm',
-          status: 'submitted',
-          score: 46,
-          possible: 50
-        },
-        {
-          id: 'es2',
-          name: 'Annotated Bibliography',
-          group: 'Assignments',
-          dueLabel: 'Nov 12 by 11:59pm',
-          dueSort: '2026-11-12',
-          submittedLabel: 'Nov 12 at 5:10pm',
-          status: 'submitted',
-          score: 29,
-          possible: 30
-        },
-        {
-          id: 'es3',
-          name: 'Research Essay Outline',
-          group: 'Assignments',
-          dueLabel: 'Dec 5 by 11:59pm',
-          dueSort: '2026-12-05',
+          id: 'as33',
+          name: 'Chapter 16 Assignment',
+          group: 'Imported Assignments',
+          dueLabel: 'Dec 3 by 11:59pm',
+          dueSort: '2026-12-03',
           submittedLabel: '',
           status: 'due',
           score: null,
           possible: 20
         },
         {
-          id: 'es4',
-          name: 'Peer Workshop Reflection',
-          group: 'Discussions',
-          dueLabel: 'Dec 8 by 11:59pm',
-          dueSort: '2026-12-08',
+          id: 'as34',
+          name: 'Chapter 16 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Dec 3 by 11:59pm',
+          dueSort: '2026-12-03',
+          submittedLabel: 'Nov 29 at 12:59pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as35',
+          name: 'Chapter 17 Quiz',
+          group: 'Assignments',
+          dueLabel: 'Dec 3 by 11:59pm',
+          dueSort: '2026-12-03',
+          submittedLabel: 'Nov 29 at 12:52pm',
+          status: 'submitted',
+          score: 20,
+          possible: 20
+        },
+        {
+          id: 'as36',
+          name: 'FINAL EXAM',
+          group: 'Imported Assignments',
+          dueLabel: 'Dec 3 by 11:59pm',
+          dueSort: '2026-12-03',
           submittedLabel: '',
           status: 'due',
           score: null,
-          possible: 15
+          possible: 68
+        },
+        {
+          id: 'as37',
+          name: 'Violence Discussion',
+          group: 'Assignments',
+          dueLabel: 'Dec 3 by 11:59pm',
+          dueSort: '2026-12-03',
+          submittedLabel: '',
+          status: 'due',
+          score: null,
+          possible: 25
         }
       ]
     }
@@ -460,7 +700,7 @@
 
   function renderDashboardAnnouncement() {
     const course = COURSES[0];
-    const items = course.announcements.slice(0, 2);
+    const items = course.announcements;
     dashAnnouncementPreview.innerHTML = items
       .map(
         (ann) => `
@@ -744,7 +984,13 @@
             </td>
             <td>${a.dueLabel}</td>
             <td>${a.submittedLabel || ''}</td>
-            <td>${a.status === 'missing' ? '<span class="status-pill status-missing">Missing</span>' : ''}</td>
+            <td>${
+              a.status === 'missing'
+                ? '<span class="status-pill status-missing">Missing</span>'
+                : a.late
+                  ? '<span class="status-pill status-late">late</span>'
+                  : ''
+            }</td>
             <td class="score-cell">
               <button type="button" class="score-edit-btn ${hasWhatIf ? 'score-whatif' : ''}" data-whatif-id="${a.id}" title="Click to test a What-If score">
                 ${scoreText}

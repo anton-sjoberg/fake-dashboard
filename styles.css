@@ -1340,6 +1340,16 @@ svg.inst-icon {
   color: var(--count-missing);
 }
 
+.status-late {
+  background: transparent;
+  color: #365c8d;
+  border: 1px solid #5378a6;
+  border-radius: 999px;
+  text-transform: lowercase;
+  font-weight: 400;
+  padding: 2px 10px;
+}
+
 /* Grades Right Sidebar */
 .grade-total-display {
   font-size: 20px;
