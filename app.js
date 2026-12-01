@@ -155,7 +155,7 @@
           dueSort: '2026-11-01',
           submittedLabel: 'Nov 1 at 6:17pm',
           status: 'submitted',
-          score: 20,
+          score: 18,
           possible: 20
         },
         {
@@ -266,7 +266,7 @@
           submittedLabel: 'Nov 9 at 1:54pm',
           status: 'submitted',
           late: true,
-          score: 20,
+          score: 18,
           possible: 20
         },
         {
@@ -310,7 +310,7 @@
           dueSort: '2026-11-15',
           submittedLabel: 'Nov 15 at 8:42pm',
           status: 'submitted',
-          score: 20,
+          score: 18,
           possible: 20
         },
         {
@@ -398,7 +398,7 @@
           dueSort: '2026-11-22',
           submittedLabel: 'Nov 22 at 8pm',
           status: 'submitted',
-          score: 20,
+          score: 18,
           possible: 20
         },
         {
@@ -409,7 +409,7 @@
           dueSort: '2026-11-22',
           submittedLabel: 'Nov 22 at 8:32pm',
           status: 'submitted',
-          score: 30,
+          score: 27,
           possible: 30
         },
         {
