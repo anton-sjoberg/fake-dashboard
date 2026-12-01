@@ -258,7 +258,7 @@
   };
 
   // DOM Elements
-  const navButtons = document.querySelectorAll('.nav-item');
+  const navButtons = document.querySelectorAll('.ic-app-header__menu-list-link');
   const brandHomeBtn = document.getElementById('brandHomeBtn');
   const coursesDrawer = document.getElementById('coursesDrawer');
   const drawerBackdrop = document.getElementById('drawerBackdrop');
@@ -290,7 +290,7 @@
   const peopleList = document.getElementById('peopleList');
 
   const toggleSubnavBtn = document.getElementById('toggleSubnavBtn');
-  const courseSubnav = document.getElementById('courseSubnav');
+  const courseSubnav = document.getElementById('left-side');
   const courseTermLabel = document.getElementById('courseTermLabel');
   const courseBreadcrumbs = document.getElementById('courseBreadcrumbs');
   const courseTopbarRight = document.getElementById('courseTopbarRight');
@@ -300,11 +300,12 @@
   const courseGradesPanel = document.getElementById('courseGradesPanel');
   const courseAnnouncementsList = document.getElementById('courseAnnouncementsList');
   const courseOverviewBlock = document.getElementById('courseOverviewBlock');
-  const courseRightSidebar = document.getElementById('courseRightSidebar');
+  const courseRightSidebar = document.getElementById('right-side-wrapper');
 
   const arrangeBySelect = document.getElementById('arrangeBySelect');
   const applyArrangeBtn = document.getElementById('applyArrangeBtn');
   const gradesTableBody = document.getElementById('gradesTableBody');
+  const gradesTableFoot = document.getElementById('gradesTableFoot');
   const printGradesBtn = document.getElementById('printGradesBtn');
 
   const toastEl = document.getElementById('toast');
@@ -326,11 +327,13 @@
   function openDrawer() {
     coursesDrawer.classList.add('open');
     drawerBackdrop.classList.add('open');
+    setGlobalNavActive('courses');
   }
 
   function closeDrawer() {
     coursesDrawer.classList.remove('open');
     drawerBackdrop.classList.remove('open');
+    setGlobalNavActive(state.view === 'course' ? 'courses' : 'dashboard');
   }
 
   function setGlobalNavActive(name) {
@@ -429,13 +432,14 @@
     workList.innerHTML = filtered
       .map((item) => {
         const isSubmitted = item.status === 'submitted';
+        const shortDue = item.dueLabel.split(' by ')[0];
         return `
           <div class="work-row">
             <div class="work-row-left">
-              <span class="work-badge-pill">${item.course.shortCode}</span>
+              <span class="work-date-pill">${shortDue}</span>
               <div>
                 <a href="#grades-${item.course.id}" class="work-title" data-jump-grades="${item.course.id}">${item.name}</a>
-                <div class="work-meta">Due ${item.dueLabel} &middot; ${item.possible} pts</div>
+                <div class="work-meta">${item.course.fullCode} &middot; Due ${item.dueLabel} &middot; ${item.possible} pts</div>
               </div>
             </div>
             <span class="work-status-chip ${isSubmitted ? 'chip-submitted' : 'chip-due'}">
@@ -456,22 +460,31 @@
 
   function renderDashboardAnnouncement() {
     const course = COURSES[0];
-    const latest = course.announcements[0];
-    dashAnnouncementPreview.innerHTML = `
-      <div class="person-mini">
-        <div class="avatar-circle ${course.instructor.avatarClass}">${course.instructor.initials}</div>
-        <div>
-          <div class="announcement-meta-title">${latest.title}</div>
-          <div class="announcement-meta-sub">Sent by ${course.instructor.name} | ${latest.postedOn.split(',')[0]}, 2026 &middot; ${course.fullCode}</div>
-        </div>
-      </div>
-      <p class="announcement-snippet">${latest.excerpt}</p>
-      <div><a href="#read-announcement" id="dashReadMoreLink">Read more</a></div>
-    `;
+    const items = course.announcements.slice(0, 2);
+    dashAnnouncementPreview.innerHTML = items
+      .map(
+        (ann) => `
+          <div class="dash-ann-item">
+            <div class="dash-ann-header">
+              <div class="avatar-circle ${course.instructor.avatarClass}">${course.instructor.initials}</div>
+              <div>
+                <div class="dash-ann-title">${ann.title}</div>
+                <div class="dash-ann-byline">Sent by ${course.instructor.name} | ${ann.postedOn.split(',')[0]}, 2026</div>
+                <div class="dash-ann-course">${course.fullCode}</div>
+              </div>
+            </div>
+            <p class="dash-ann-body">${ann.excerpt}</p>
+            <a href="#read-announcement" class="dash-ann-readmore" data-read-ann="${course.id}">Read more</a>
+          </div>
+        `
+      )
+      .join('');
 
-    document.getElementById('dashReadMoreLink').addEventListener('click', (e) => {
-      e.preventDefault();
-      openCourse(course.id, 'home');
+    dashAnnouncementPreview.querySelectorAll('[data-read-ann]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openCourse(link.dataset.readAnn, 'home');
+      });
     });
   }
 
@@ -585,7 +598,7 @@
             <div class="announcement-left">
               <span class="unread-indicator ${ann.unread ? '' : 'read'}" aria-hidden="true"></span>
               <div class="avatar-circle ${course.instructor.avatarClass}">${course.instructor.initials}</div>
-              <div>
+              <div class="announcement-text">
                 <div class="announcement-title">${ann.title}</div>
                 <div class="announcement-excerpt">${ann.excerpt}</div>
               </div>
@@ -681,7 +694,7 @@
     });
   }
 
-  function calculateGradeTotal(course) {
+  function calculateGradeSummary(course) {
     let earned = 0;
     let possible = 0;
 
@@ -697,8 +710,14 @@
       }
     });
 
-    if (possible === 0) return 'N/A';
-    return `${((earned / possible) * 100).toFixed(2)}%`;
+    if (possible === 0) {
+      return { percent: 'N/A', earned, possible };
+    }
+    return {
+      percent: `${((earned / possible) * 100).toFixed(2)}%`,
+      earned,
+      possible
+    };
   }
 
   function renderCourseGrades(course) {
@@ -771,26 +790,39 @@
       });
     });
 
-    const totalText = calculateGradeTotal(course);
+    const summary = calculateGradeSummary(course);
+    const totalText = summary.percent;
     const hasAnyWhatIf = course.assignments.some((a) =>
       Object.prototype.hasOwnProperty.call(state.whatIfScores, a.id)
     );
 
+    gradesTableFoot.innerHTML = `
+      <tr>
+        <td colspan="4">Total</td>
+        <td class="score-cell">${totalText} &nbsp; (${summary.earned} / ${summary.possible})</td>
+      </tr>
+    `;
+
     courseRightSidebar.innerHTML = `
       <div class="grade-total-display">Total: ${totalText}</div>
       <div class="grade-sidebar-stack">
-        <button type="button" class="btn btn-muted" id="resetWhatIfBtn">
-          ${hasAnyWhatIf ? 'Revert to Actual Scores' : 'Show Saved "What-If" Scores'}
+        <button type="button" class="btn btn-muted btn-whatif-full" id="resetWhatIfBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;flex-shrink:0;">
+            <rect x="3" y="4" width="16" height="16" rx="2" />
+            <path d="M7.5 12l3 3 6-6.5" />
+          </svg>
+          <span>${hasAnyWhatIf ? 'Revert to Actual Scores' : 'Show Saved "What-If" Scores'}</span>
         </button>
-        <button type="button" class="btn btn-muted" id="showAllDetailsBtn">Show All Details</button>
+        <button type="button" class="btn btn-muted btn-details-compact" id="showAllDetailsBtn">Show All Details</button>
       </div>
       <p class="grade-note-bold">Course assignments are not weighted.</p>
       <label class="checkbox-row">
         <input type="checkbox" id="onlyGradedCheckbox" ${state.onlyGraded ? 'checked' : ''} />
         <span>Calculate based only on graded assignments</span>
       </label>
+      <hr class="grade-sidebar-divider" />
       <p class="whatif-help">
-        You can view your grades based on What-If scores so that you know how grades will be affected by upcoming or resubmitted assignments. Click any score in the table to test a What-If score.
+        You can view your grades based on What-If scores so that you know how grades will be affected by upcoming or resubmitted assignments. You can test scores for an assignment that already includes a score, or an assignment that has yet to be graded.
       </p>
     `;
 
